@@ -58,14 +58,42 @@ A sleek, modern, and highly responsive web application built with **React 19** a
 ## 📂 Project Structure
 
 ```text
-src/
-├── components/   # Reusable UI components (SearchBar, ProfileCard, etc.)
-├── context/      # Global state management (if needed)
-├── pages/        # Page-level components
-├── services/     # API integration logic
-├── utils/        # Custom hooks and helper functions
-└── App.jsx       # Main application component
+├── public/               # Static assets (favicons, etc.)
+│   └── _redirects        # Netlify routing configuration
+├── src/
+│   ├── components/       # Reusable UI components
+│   │   ├── SearchBar.jsx # Search input field
+│   │   ├── ProfileCard.js# User profile display
+│   │   └── RepoList.jsx  # Repositories listing
+│   ├── services/         # API integration logic (GitHub API)
+│   ├── utils/            # Custom hooks (e.g., hooks.js)
+│   ├── App.jsx           # Main application logic
+│   ├── main.jsx          # Entry point
+│   └── index.css         # Global styles (Tailwind 4)
+├── .gitignore            # Files excluded from Git
+├── netlify.toml          # Netlify build configuration
+├── package.json          # Dependencies and scripts
+└── vite.config.js        # Vite configuration
 ```
+
+## 🚀 Deployment
+
+### Deploy to Netlify (Recommended)
+
+This project is pre-configured for Netlify. To deploy your own version:
+
+1. **Connect to GitHub**: Log in to [Netlify](https://app.netlify.com/) and click "Add new site".
+2. **Authorize Repository**: Select this repository from your GitHub account.
+3. **Configure Settings**:
+   - **Build Command**: `npm run build`
+   - **Publish directory**: `dist`
+4. **Deploy**: Netlify will automatically build and deploy your site on every push to the `main` branch.
+
+#### Handling GitHub API Limits
+If your site experiences high traffic, you may hit the GitHub API rate limit (60 requests/hour for unauthenticated users). To increase this, you can:
+1. Generate a [GitHub Personal Access Token](https://github.com/settings/tokens).
+2. Add it as an environment variable in Netlify (`VITE_GITHUB_TOKEN`).
+3. Update `src/services/api.js` to include the token in the request headers.
 
 ## 📜 License
 

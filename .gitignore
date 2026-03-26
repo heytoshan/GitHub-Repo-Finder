@@ -32,3 +32,6 @@ stats.html
 
 # Vercel
 .vercel
+
+# Netlify
+.netlify/
